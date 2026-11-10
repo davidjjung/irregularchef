@@ -15,6 +15,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import vectorwing.farmersdelight.common.item.ConsumableItem;
+import vectorwing.farmersdelight.common.item.PlaceableItem;
 import vectorwing.farmersdelight.common.registry.ModEffects;
 
 import java.util.function.Supplier;
@@ -47,6 +48,9 @@ public class ICItems {
     public static final RegistryObject<Item> BELT_SPAGHETTI = HELPER.createItem("belt_spaghetti", () -> new ConsumableItem(
             new Item.Properties().food(Foods.BELT_SPAGHETTI).craftRemainder(Items.BOWL).stacksTo(16),true, false));
 
+    public static final RegistryObject<Item> LAVENDER_MASHED_POTATOES = HELPER.createItem("lavender_mashed_potatoes", () -> new ConsumableItem(
+            new Item.Properties().food(Foods.LAVENDER_MASHED_POTATOES).craftRemainder(Items.BOWL).stacksTo(16),true, false));
+
     public static final RegistryObject<Item> STEAMED_BEEF_WRAP = HELPER.createItem("steamed_beef_wrap", () -> new SteamedBeefWrapItem(
             new Item.Properties().food(Foods.STEAMED_BEEF_WRAP),
             ICConstants.NEAPOLITAN, ICConstants.AGILITY, 600, 0, false));
@@ -58,25 +62,25 @@ public class ICItems {
             new Item.Properties().food(Foods.SWAMP_DOG), false, false));
 
     // Blocky foods
-    public static final RegistryObject<Item> TURKEY_POT_PIE = HELPER.createItem("turkey_pot_pie", () -> new BlockItem(
+    public static final RegistryObject<Item> TURKEY_POT_PIE = HELPER.createItem("turkey_pot_pie", () -> new PlaceableItem(
             ICBlocks.TURKEY_POT_PIE.get(), new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> TURKEY_POT_PIE_SLICE = HELPER.createItem("turkey_pot_pie_slice", () -> new ConsumableItem(
             new Item.Properties().food(Foods.TURKEY_POT_PIE_SLICE), true, false));
 
-    public static final RegistryObject<Item> HUMBLE_PIE = HELPER.createItem("humble_pie", () -> new BlockItem(
+    public static final RegistryObject<Item> HUMBLE_PIE = HELPER.createItem("humble_pie", () -> new PlaceableItem(
             ICBlocks.HUMBLE_PIE.get(), new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> HUMBLE_PIE_SLICE = HELPER.createItem("humble_pie_slice", () -> new HumblePieSlice(
             new Item.Properties().food(Foods.HUMBLE_PIE_SLICE), false, true));
 
     public static final RegistryObject<Item> TURTLE_GALLIMAUFRY = HELPER.createItem("turtle_gallimaufry", () -> new ConsumableItem(
             new Item.Properties().food(Foods.TURTLE_GALLIMAUFRY).craftRemainder(Items.BOWL).stacksTo(16), true));
-    public static final RegistryObject<Item> TURTLE_GALLIMAUFRY_BLOCK = HELPER.createItem("turtle_gallimaufry_block", () -> new BlockItem(
+    public static final RegistryObject<Item> TURTLE_GALLIMAUFRY_BLOCK = HELPER.createItem("turtle_gallimaufry_block", () -> new PlaceableItem(
             ICBlocks.TURTLE_GALLIMAUFRY_BLOCK.get(), new Item.Properties().stacksTo(1).craftRemainder(Items.TURTLE_HELMET)));
     public static final RegistryObject<Item> SURF_AND_TURF = HELPER.createItem("surf_and_turf", () -> new ConsumableItem(
             new Item.Properties().food(Foods.SURF_AND_TURF).craftRemainder(Items.BOWL).stacksTo(16), true));
-    public static final RegistryObject<Item> SURF_AND_TURF_BLOCK = HELPER.createItem("surf_and_turf_block", () -> new BlockItem(
+    public static final RegistryObject<Item> SURF_AND_TURF_BLOCK = HELPER.createItem("surf_and_turf_block", () -> new PlaceableItem(
             ICBlocks.SURF_AND_TURF_BLOCK.get(), new Item.Properties().stacksTo(1).craftRemainder(getCompatItem(ICConstants.UPGRADE_AQUATIC, ICConstants.BEACHGRASS).get())));
-    public static final RegistryObject<Item> STEWED_CHIMP_HEAD_BLOCK = HELPER.createItem("stewed_chimp_head_block", () -> new BlockItem(
+    public static final RegistryObject<Item> STEWED_CHIMP_HEAD_BLOCK = HELPER.createItem("stewed_chimp_head_block", () -> new PlaceableItem(
             ICBlocks.STEWED_CHIMP_HEAD_BLOCK.get(), new Item.Properties().stacksTo(1).craftRemainder(getCompatItem(ICConstants.NEAPOLITAN, ICConstants.CHIMPANZEE_HEAD).get())));
 
     private static boolean isSurfAndTurf() {
@@ -97,10 +101,11 @@ public class ICItems {
                 .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT.get(), 180 * 20, 0, false, false), 1.0F).build();
         public static final FoodProperties SURF_AND_TURF = (new FoodProperties.Builder()).nutrition(14).saturationMod(0.8F)
                 .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT.get(), 300 * 20, 0, false, true), 1.0F).build();
+        public static final FoodProperties LAVENDER_MASHED_POTATOES = (new FoodProperties.Builder()).nutrition(11).saturationMod(0.7F)
+                .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT.get(), 6000), 1.0F).build();
 
         public static final FoodProperties STEAMED_BEEF_WRAP = (new FoodProperties.Builder()).nutrition(6).saturationMod(0.8F)
                 .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT.get(), 2400, 0, false, false), 1.0F).build();
-
         public static final FoodProperties SWAMP_DOG = (new FoodProperties.Builder()).nutrition(2).saturationMod(0.4F).build();
 
         public static final FoodProperties POOL_PARTY_STICK = (new FoodProperties.Builder()).nutrition(9).saturationMod(0.6F).build();
@@ -113,16 +118,15 @@ public class ICItems {
         public static final FoodProperties TURKEY_POT_PIE_SLICE = (new FoodProperties.Builder()).nutrition(4).saturationMod(0.25F).fast().
                 effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT.get(), 500, 0, false, false), 1.0F).build();
         public static final FoodProperties HUMBLE_PIE_SLICE = (new FoodProperties.Builder()).nutrition(3).saturationMod(0.5F).fast().build();
-
-        //        public static final FoodProperties LAVENDER_MASHED_POTATOES = (new FoodProperties.Builder()).nutrition(11).saturationMod(0.7F).effect(() -> new MobEffectInstance(ModEffects.COMFORT.get(), 1200), 1.0F).build();
     }
 
     public static void buildCreativeTabContents() {
         CreativeModeTabContentsPopulator.mod(IrregularChefMod.MOD_ID)
                 .tab(CreativeModeTabs.FOOD_AND_DRINKS)
-                .addItemsAfter(of(Items.RABBIT_STEW), BIRDS_NEST_SOUP, THRASHER_SOUP, BELT_SPAGHETTI, POOL_PARTY_STICK,
-                        SWAMP_DOG, STEAMED_BEEF_WRAP,
-                        DIRT_CUP, PURPLE_COW_FLOAT, HUMBLE_PIE, HUMBLE_PIE_SLICE, TURKEY_POT_PIE, TURKEY_POT_PIE_SLICE,
+                .addItemsAfter(of(Items.RABBIT_STEW), BIRDS_NEST_SOUP, THRASHER_SOUP, BELT_SPAGHETTI, LAVENDER_MASHED_POTATOES,
+                        POOL_PARTY_STICK, SWAMP_DOG, STEAMED_BEEF_WRAP,
+                        DIRT_CUP, PURPLE_COW_FLOAT,
+                        HUMBLE_PIE, HUMBLE_PIE_SLICE, TURKEY_POT_PIE, TURKEY_POT_PIE_SLICE,
                         TURTLE_GALLIMAUFRY, TURTLE_GALLIMAUFRY_BLOCK, STEWED_CHIMP_HEAD_BLOCK);
     }
 }
