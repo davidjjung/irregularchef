@@ -8,15 +8,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.animal.Chicken;
-import net.minecraft.world.entity.animal.PolarBear;
 import net.minecraft.world.entity.monster.Zombie;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -79,19 +74,20 @@ public class ICEvents {
         int doggy = manager.getValue(event.getEntity(), IrregularChefMod.SWAMP_DOGGY);
         if (doggy > 0) {
             manager.setValue(event.getEntity(), IrregularChefMod.SWAMP_DOGGY, doggy - 1);
+            if ((doggy & 1) == 0) return;
             RandomSource random = living.getRandom();
-            Vec3 vec3 = new Vec3(((double) random.nextFloat() - 0.5D) * 0.1D, Math.random() * 0.1D + 0.1D, 0.0D);
+            Vec3 vec3 = new Vec3(((double) random.nextFloat() - 0.5D) * 0.1D, random.nextDouble() * 0.1D + 0.1D, 0.0D);
             vec3 = vec3.xRot(-living.getXRot() * ((float) Math.PI / 180F));
             vec3 = vec3.yRot(-living.getYRot() * ((float) Math.PI / 180F));
             double d0 = (double) (-random.nextFloat()) * 0.6D - 0.3D;
             Vec3 vec31 = new Vec3(((double) random.nextFloat() - 0.5D) * 0.3D, d0, 0.6D);
             vec31 = vec31.xRot(-living.getXRot() * ((float) Math.PI / 180F));
             vec31 = vec31.yRot(-living.getYRot() * ((float) Math.PI / 180F));
-            vec31 = vec31.add(living.getX(), living.getEyeY(), living.getZ());
+            vec31 = vec31.add(living.getX(), living.getEyeY() + 0.2, living.getZ());
             if (living.level() instanceof ServerLevel)
                 ((ServerLevel) living.level()).sendParticles(ICParticleTypes.FLUFF.get(), vec31.x, vec31.y, vec31.z, 1, vec3.x, vec3.y + 0.08D, vec3.z, 0.0D);
             else
-                living.level().addParticle(ICParticleTypes.FLUFF.get(), vec31.x, vec31.y, vec31.z, vec3.x, vec3.y + 0.08D, vec3.z);
+                living.level().addParticle(ICParticleTypes.FLUFF.get(), vec31.x, vec31.y, vec31.z, vec3.x * 6.9, vec3.y + 0.08D, vec3.z * 6.9);
         }
     }
 

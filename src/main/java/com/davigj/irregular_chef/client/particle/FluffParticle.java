@@ -1,18 +1,20 @@
 package com.davigj.irregular_chef.client.particle;
 
-import net.minecraft.client.Minecraft;
+import com.davigj.irregular_chef.core.other.compat.EnvironmentalCompat;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-public class FluffParticle extends TextureSheetParticle {
+import static com.davigj.irregular_chef.core.other.ICConstants.ENVIRONMENTAL;
 
-    FluffParticle(ClientLevel p_105919_, double p_105920_, double p_105921_, double p_105922_, double p_105923_, double p_105924_, double p_105925_) {
-        super(p_105919_, p_105920_, p_105921_, p_105922_, 0.0D, 0.0D, 0.0D);
+public class FluffParticle extends TextureSheetParticle {
+    private static final float GROW_UP = 1.0F / 240.0F;
+    private static final float SHRIVEL_UP = 1.0F / 160.0F;
+
+    FluffParticle(ClientLevel level, double p_105920_, double p_105921_, double p_105922_, double p_105923_, double p_105924_, double p_105925_) {
+        super(level, p_105920_, p_105921_, p_105922_, 0.0D, 0.0D, 0.0D);
         this.friction = 0.7F;
         this.gravity = 0.5F;
         this.xd *= (double)0.1F;
@@ -25,15 +27,28 @@ public class FluffParticle extends TextureSheetParticle {
         this.rCol = f;
         this.gCol = f;
         this.bCol = f;
-        this.quadSize *= 0.75F;
+        this.quadSize *= 1.5F;
         this.lifetime = 400;
+        this.age += level.random.nextInt(80);
         this.hasPhysics = true;
         this.tick();
     }
 
     public void tick() {
         super.tick();
-        this.gravity *= 1.02F;
+        if (ENVIRONMENTAL && this.lifetime - this.age == 1 || this.age == 300) {
+            EnvironmentalCompat.spawnCattailParticles(this.level, this.random, this.x, this.y, this.z);
+        }
+        if (this.onGround) this.age += 3;
+        float t;
+        if (this.age <= 240) {
+            t = this.age * GROW_UP;
+            this.quadSize *= 1.01F - 0.005F * t * t;
+        } else {
+            t = (this.age - 240) * SHRIVEL_UP;
+            this.quadSize *= 0.995F - 0.005F * t * t;
+        }
+        this.gravity *= 1.01F;
     }
 
     @Override

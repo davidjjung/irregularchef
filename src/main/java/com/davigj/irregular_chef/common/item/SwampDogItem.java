@@ -13,6 +13,6 @@ public class SwampDogItem extends ConsumableItem {
     }
 
     public void affectConsumer(ItemStack stack, Level level, LivingEntity consumer) {
-            TrackedDataManager.INSTANCE.setValue(consumer, IrregularChefMod.SWAMP_DOGGY, 12 * 20);
+            TrackedDataManager.INSTANCE.setValue(consumer, IrregularChefMod.SWAMP_DOGGY, 10 * 20);
     }
 }

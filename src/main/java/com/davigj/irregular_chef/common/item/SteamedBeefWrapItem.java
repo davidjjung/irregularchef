@@ -17,6 +17,8 @@ import vectorwing.farmersdelight.common.registry.ModEffects;
 import javax.annotation.Nullable;
 import java.util.List;
 
+import static com.davigj.irregular_chef.core.other.ICConstants.NEAPOLITAN;
+
 public class SteamedBeefWrapItem extends CompatEffectItem{
     String modid;
     ResourceLocation effect;
@@ -36,7 +38,7 @@ public class SteamedBeefWrapItem extends CompatEffectItem{
     @OnlyIn(Dist.CLIENT)
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag isAdvanced) {
         if ((Boolean) Configuration.ENABLE_FOOD_EFFECT_TOOLTIP.get()) {
-            if (ModList.get().isLoaded(ICConstants.NEAPOLITAN)) {
+            if (NEAPOLITAN) {
                 MobEffectInstance instance = new MobEffectInstance(new MobEffectInstance(getCompatEffect(modid, effect).get(), duration, amplifier));
                 tooltip.add(Component.translatable(instance.getDescriptionId()).append(" (0:30)").withStyle(ChatFormatting.BLUE));
                 tooltip.add(Component.translatable(ModEffects.NOURISHMENT.get().getDescriptionId()).append(" (2:00)").withStyle(ChatFormatting.BLUE));

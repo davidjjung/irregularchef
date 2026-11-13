@@ -29,9 +29,6 @@ public class ICItems {
     private static Supplier<Item> getCompatItem(String modid, ResourceLocation item) {
         return (ModList.get().isLoaded(modid) ? () -> ForgeRegistries.ITEMS.getValue(item) : () -> null);
     }
-    private static boolean isModLoaded(String modid) {
-        return (ModList.get().isLoaded(modid));
-    }
 
     public static final RegistryObject<Item> BIRDS_NEST_SOUP = HELPER.createItem("birds_nest_soup", () -> new ConsumableItem(
             new Item.Properties().food(Foods.BIRDS_NEST_SOUP).craftRemainder(Items.BOWL).stacksTo(16), true, false));
@@ -53,7 +50,7 @@ public class ICItems {
 
     public static final RegistryObject<Item> STEAMED_BEEF_WRAP = HELPER.createItem("steamed_beef_wrap", () -> new SteamedBeefWrapItem(
             new Item.Properties().food(Foods.STEAMED_BEEF_WRAP),
-            ICConstants.NEAPOLITAN, ICConstants.AGILITY, 600, 0, false));
+            "neapolitan", ICConstants.AGILITY, 600, 0, false));
 
     public static final RegistryObject<Item> POOL_PARTY_STICK = HELPER.createItem("pool_party_stick", () -> new PoolPartyStickItem(
             new Item.Properties().food(Foods.POOL_PARTY_STICK), false, true));
@@ -76,24 +73,20 @@ public class ICItems {
             new Item.Properties().food(Foods.TURTLE_GALLIMAUFRY).craftRemainder(Items.BOWL).stacksTo(16), true));
     public static final RegistryObject<Item> TURTLE_GALLIMAUFRY_BLOCK = HELPER.createItem("turtle_gallimaufry_block", () -> new PlaceableItem(
             ICBlocks.TURTLE_GALLIMAUFRY_BLOCK.get(), new Item.Properties().stacksTo(1).craftRemainder(Items.TURTLE_HELMET)));
+    public static final RegistryObject<Item> STEWED_CHIMP_HEAD_BLOCK = HELPER.createItem("stewed_chimp_head_block", () -> new PlaceableItem(
+            ICBlocks.STEWED_CHIMP_HEAD_BLOCK.get(), new Item.Properties().stacksTo(1).craftRemainder(getCompatItem("neapolitan", ICConstants.CHIMPANZEE_HEAD).get())));
+
     public static final RegistryObject<Item> SURF_AND_TURF = HELPER.createItem("surf_and_turf", () -> new ConsumableItem(
             new Item.Properties().food(Foods.SURF_AND_TURF).craftRemainder(Items.BOWL).stacksTo(16), true));
     public static final RegistryObject<Item> SURF_AND_TURF_BLOCK = HELPER.createItem("surf_and_turf_block", () -> new PlaceableItem(
-            ICBlocks.SURF_AND_TURF_BLOCK.get(), new Item.Properties().stacksTo(1).craftRemainder(getCompatItem(ICConstants.UPGRADE_AQUATIC, ICConstants.BEACHGRASS).get())));
-    public static final RegistryObject<Item> STEWED_CHIMP_HEAD_BLOCK = HELPER.createItem("stewed_chimp_head_block", () -> new PlaceableItem(
-            ICBlocks.STEWED_CHIMP_HEAD_BLOCK.get(), new Item.Properties().stacksTo(1).craftRemainder(getCompatItem(ICConstants.NEAPOLITAN, ICConstants.CHIMPANZEE_HEAD).get())));
-
-    private static boolean isSurfAndTurf() {
-        return (isModLoaded(ICConstants.ECOLOGICS) || isModLoaded(ICConstants.ALEXSMOBS) || isModLoaded(ICConstants.QUARK) || isModLoaded(ICConstants.CRABBERSDELIGHT))
-                && isModLoaded(ICConstants.UPGRADE_AQUATIC);
-    }
+            ICBlocks.SURF_AND_TURF_BLOCK.get(), new Item.Properties().stacksTo(1).craftRemainder(getCompatItem("upgrade_aquatic", ICConstants.BEACHGRASS).get())));
 
     static class Foods {
         public static final FoodProperties BIRDS_NEST_SOUP = (new FoodProperties.Builder()).nutrition(8).saturationMod(1.6F)
                 .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT.get(), (int) ((60 * 5) * 20)), 1.0F).build();
         public static final FoodProperties THRASHER_SOUP = (new FoodProperties.Builder()).nutrition(7).saturationMod(0.7F)
                 .effect(() -> new MobEffectInstance(MobEffects.BLINDNESS, 20 * 15, 0, false, true), 1.0F)
-                .effect(() -> new MobEffectInstance(MobEffects.DAMAGE_BOOST, 20 * 18, 2, false, true), 1.0F).build();
+                .effect(() -> new MobEffectInstance(MobEffects.DAMAGE_BOOST, 20 * 25, 2, false, true), 1.0F).build();
         public static final FoodProperties DIRT_CUP = (new FoodProperties.Builder()).nutrition(4).saturationMod(0.6F).build();
         public static final FoodProperties PRICKLY_PUDDING = (new FoodProperties.Builder()).nutrition(6).saturationMod(0.6F).build();
         public static final FoodProperties BELT_SPAGHETTI = (new FoodProperties.Builder()).nutrition(13).saturationMod(0.8F)
