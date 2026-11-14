@@ -30,7 +30,8 @@ public class DirtCupItem extends ConsumableItem {
                         (level.isRainingAt(consumer.blockPosition())))) {
             int duration = 128 - consumer.blockPosition().getY();
             consumer.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, duration * 10, 0));
-            TrackedDataManager.INSTANCE.setValue(consumer, IrregularChef.GLOW_WORMY, duration * 10);
+            consumer.addEffect(new MobEffectInstance(MobEffects.GLOWING, duration * 10, 0));
+            TrackedDataManager.INSTANCE.setValue(consumer, IrregularChef.GLOW_WORMY, duration * 10 * 2);
         }
     }
 
@@ -39,6 +40,7 @@ public class DirtCupItem extends ConsumableItem {
         if ((Boolean) Configuration.ENABLE_FOOD_EFFECT_TOOLTIP.get()) {
             tooltip.add(Component.translatable("irregular_chef.tooltip.eat_dirt_cup").withStyle(ChatFormatting.GRAY));
             tooltip.add(Component.empty().append(" ").append(Component.translatable(MobEffects.NIGHT_VISION.getDescriptionId()).append(" (0:30+)").withStyle(ChatFormatting.BLUE)));
+            tooltip.add(Component.empty().append(" ").append(Component.translatable(MobEffects.GLOWING.getDescriptionId()).append(" (0:30+)").withStyle(ChatFormatting.BLUE)));
         }
     }
 }
