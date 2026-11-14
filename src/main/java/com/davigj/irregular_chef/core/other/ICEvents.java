@@ -1,7 +1,7 @@
 package com.davigj.irregular_chef.core.other;
 
 import com.davigj.irregular_chef.common.entity.ai.goal.MmmBrainsGoal;
-import com.davigj.irregular_chef.core.IrregularChefMod;
+import com.davigj.irregular_chef.core.IrregularChef;
 import com.davigj.irregular_chef.core.registry.ICParticleTypes;
 import com.teamabnormals.blueprint.common.world.storage.tracking.TrackedDataManager;
 import net.minecraft.server.level.ServerLevel;
@@ -16,7 +16,7 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-@Mod.EventBusSubscriber(modid = IrregularChefMod.MOD_ID)
+@Mod.EventBusSubscriber(modid = IrregularChef.MOD_ID)
 public class ICEvents {
 //    @SubscribeEvent
 //    public static void onChefSlabfish(PlayerInteractEvent.EntityInteract event) {
@@ -60,9 +60,9 @@ public class ICEvents {
     @SubscribeEvent
     public static void tickDown(TickEvent.PlayerTickEvent event) {
         TrackedDataManager manager = TrackedDataManager.INSTANCE;
-        int glowy = manager.getValue(event.player, IrregularChefMod.GLOW_WORMY);
+        int glowy = manager.getValue(event.player, IrregularChef.GLOW_WORMY);
         if (glowy > 0) {
-            manager.setValue(event.player, IrregularChefMod.GLOW_WORMY, glowy - 1);
+            manager.setValue(event.player, IrregularChef.GLOW_WORMY, glowy - 1);
         }
     }
 
@@ -71,9 +71,9 @@ public class ICEvents {
     public static void doggyDown(LivingEvent.LivingTickEvent event) {
         TrackedDataManager manager = TrackedDataManager.INSTANCE;
         LivingEntity living = event.getEntity();
-        int doggy = manager.getValue(event.getEntity(), IrregularChefMod.SWAMP_DOGGY);
+        int doggy = manager.getValue(event.getEntity(), IrregularChef.SWAMP_DOGGY);
         if (doggy > 0) {
-            manager.setValue(event.getEntity(), IrregularChefMod.SWAMP_DOGGY, doggy - 1);
+            manager.setValue(event.getEntity(), IrregularChef.SWAMP_DOGGY, doggy - 1);
             if ((doggy & 1) == 0) return;
             RandomSource random = living.getRandom();
             Vec3 vec3 = new Vec3(((double) random.nextFloat() - 0.5D) * 0.1D, random.nextDouble() * 0.1D + 0.1D, 0.0D);

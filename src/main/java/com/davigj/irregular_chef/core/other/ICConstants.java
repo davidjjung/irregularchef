@@ -1,6 +1,6 @@
 package com.davigj.irregular_chef.core.other;
 
-import com.davigj.irregular_chef.core.IrregularChefMod;
+import com.davigj.irregular_chef.core.IrregularChef;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fml.ModList;
 
@@ -27,5 +27,5 @@ public class ICConstants {
 
     public static final String CHEF = "chef";
 
-    public static final ResourceLocation CHEF_SLABFISH = new ResourceLocation(IrregularChefMod.MOD_ID, CHEF);
+    public static final ResourceLocation CHEF_SLABFISH = new ResourceLocation(IrregularChef.MOD_ID, CHEF);
 }

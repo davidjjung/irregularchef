@@ -1,7 +1,7 @@
 package com.davigj.irregular_chef.core.registry;
 
 import com.davigj.irregular_chef.common.item.*;
-import com.davigj.irregular_chef.core.IrregularChefMod;
+import com.davigj.irregular_chef.core.IrregularChef;
 import com.davigj.irregular_chef.core.other.ICConstants;
 import com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator;
 import com.teamabnormals.blueprint.core.util.registry.ItemSubRegistryHelper;
@@ -22,9 +22,9 @@ import java.util.function.Supplier;
 
 import static net.minecraft.world.item.crafting.Ingredient.of;
 
-@Mod.EventBusSubscriber(modid = IrregularChefMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@Mod.EventBusSubscriber(modid = IrregularChef.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ICItems {
-    public static final ItemSubRegistryHelper HELPER = IrregularChefMod.REGISTRY_HELPER.getItemSubHelper();
+    public static final ItemSubRegistryHelper HELPER = IrregularChef.REGISTRY_HELPER.getItemSubHelper();
 
     private static Supplier<Item> getCompatItem(String modid, ResourceLocation item) {
         return (ModList.get().isLoaded(modid) ? () -> ForgeRegistries.ITEMS.getValue(item) : () -> null);
@@ -114,7 +114,7 @@ public class ICItems {
     }
 
     public static void buildCreativeTabContents() {
-        CreativeModeTabContentsPopulator.mod(IrregularChefMod.MOD_ID)
+        CreativeModeTabContentsPopulator.mod(IrregularChef.MOD_ID)
                 .tab(CreativeModeTabs.FOOD_AND_DRINKS)
                 .addItemsAfter(of(Items.RABBIT_STEW), BIRDS_NEST_SOUP, THRASHER_SOUP, BELT_SPAGHETTI, LAVENDER_MASHED_POTATOES,
                         POOL_PARTY_STICK, SWAMP_DOG, STEAMED_BEEF_WRAP,

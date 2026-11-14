@@ -1,6 +1,6 @@
 package com.davigj.irregular_chef.common.item;
 
-import com.davigj.irregular_chef.core.IrregularChefMod;
+import com.davigj.irregular_chef.core.IrregularChef;
 import com.teamabnormals.blueprint.common.world.storage.tracking.TrackedDataManager;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -13,6 +13,6 @@ public class SwampDogItem extends ConsumableItem {
     }
 
     public void affectConsumer(ItemStack stack, Level level, LivingEntity consumer) {
-            TrackedDataManager.INSTANCE.setValue(consumer, IrregularChefMod.SWAMP_DOGGY, 10 * 20);
+            TrackedDataManager.INSTANCE.setValue(consumer, IrregularChef.SWAMP_DOGGY, 10 * 20);
     }
 }

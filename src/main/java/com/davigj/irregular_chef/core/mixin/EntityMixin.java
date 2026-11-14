@@ -1,10 +1,9 @@
 package com.davigj.irregular_chef.core.mixin;
 
-import com.davigj.irregular_chef.core.IrregularChefMod;
+import com.davigj.irregular_chef.core.IrregularChef;
 import com.teamabnormals.blueprint.common.world.storage.tracking.TrackedDataManager;
 import net.minecraft.world.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -13,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class EntityMixin {
     @Inject(method = "isCurrentlyGlowing", at = @At("HEAD"), cancellable = true)
     private void glowWormy(CallbackInfoReturnable<Boolean> cir) {
-        if (TrackedDataManager.INSTANCE.getValue((Entity)(Object)this, IrregularChefMod.GLOW_WORMY) > 0) {
+        if (TrackedDataManager.INSTANCE.getValue((Entity)(Object)this, IrregularChef.GLOW_WORMY) > 0) {
             cir.setReturnValue(true);
         }
     }

@@ -1,6 +1,6 @@
 package com.davigj.irregular_chef.common.item;
 
-import com.davigj.irregular_chef.core.IrregularChefMod;
+import com.davigj.irregular_chef.core.IrregularChef;
 import com.teamabnormals.blueprint.common.world.storage.tracking.TrackedDataManager;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -30,7 +30,7 @@ public class DirtCupItem extends ConsumableItem {
                         (level.isRainingAt(consumer.blockPosition())))) {
             int duration = 128 - consumer.blockPosition().getY();
             consumer.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, duration * 10, 0));
-            TrackedDataManager.INSTANCE.setValue(consumer, IrregularChefMod.GLOW_WORMY, duration * 10);
+            TrackedDataManager.INSTANCE.setValue(consumer, IrregularChef.GLOW_WORMY, duration * 10);
         }
     }
 

@@ -1,6 +1,6 @@
 package com.davigj.irregular_chef.core.mixin;
 
-import com.davigj.irregular_chef.core.IrregularChefMod;
+import com.davigj.irregular_chef.core.IrregularChef;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.teamabnormals.blueprint.common.world.storage.tracking.TrackedDataManager;
@@ -14,6 +14,6 @@ public class LevelRendererMixin {
     @WrapOperation(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;getTeamColor()I"))
     private int glowWorm(Entity instance, Operation<Integer> original) {
         TrackedDataManager manager = TrackedDataManager.INSTANCE;
-        return manager.getValue(instance, IrregularChefMod.GLOW_WORMY) > 0 ? 8244198 : original.call(instance);
+        return manager.getValue(instance, IrregularChef.GLOW_WORMY) > 0 ? 8244198 : original.call(instance);
     }
 }

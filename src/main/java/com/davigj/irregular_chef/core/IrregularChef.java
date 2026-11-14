@@ -1,7 +1,6 @@
 package com.davigj.irregular_chef.core;
 
 import com.davigj.irregular_chef.core.other.ICClientCompat;
-import com.davigj.irregular_chef.core.other.ICConstants;
 import com.davigj.irregular_chef.core.registry.ICItems;
 import com.davigj.irregular_chef.core.registry.ICParticleTypes;
 import com.teamabnormals.blueprint.common.world.storage.tracking.DataProcessors;
@@ -14,7 +13,6 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
@@ -22,22 +20,21 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
-@Mod(IrregularChefMod.MOD_ID)
-public class IrregularChefMod {
+@Mod(IrregularChef.MOD_ID)
+public class IrregularChef {
     public static final String MOD_ID = "irregular_chef";
     public static final RegistryHelper REGISTRY_HELPER = new RegistryHelper(MOD_ID);
 
     public static final TrackedData<Integer> GLOW_WORMY = TrackedData.Builder.create(DataProcessors.INT, () -> 0).enableSaving().build();
     public static final TrackedData<Integer> SWAMP_DOGGY = TrackedData.Builder.create(DataProcessors.INT, () -> 0).enableSaving().build();
 
-    public IrregularChefMod() {
+    public IrregularChef() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ModLoadingContext context = ModLoadingContext.get();
         MinecraftForge.EVENT_BUS.register(this);
 
-		REGISTRY_HELPER.register(bus);
-
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> ICItems::buildCreativeTabContents);
+        REGISTRY_HELPER.register(bus);
 
         ICParticleTypes.PARTICLE_TYPES.register(bus);
 
