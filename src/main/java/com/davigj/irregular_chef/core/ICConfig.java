@@ -5,16 +5,14 @@ import org.apache.commons.lang3.tuple.Pair;
 
 public class ICConfig {
     public static class Common {
-        public final ForgeConfigSpec.ConfigValue<Boolean> hunterHuntBox;
-        public final ForgeConfigSpec.ConfigValue<Integer> huntBoxRadius;
-        public final ForgeConfigSpec.ConfigValue<Boolean> chefSlabfish;
+        public final ForgeConfigSpec.ConfigValue<Boolean> chimpAggro;
+//        public final ForgeConfigSpec.ConfigValue<Boolean> chefSlabfish;
 
         Common (ForgeConfigSpec.Builder builder) {
             builder.push("changes");
-            hunterHuntBox = builder.comment("Consuming hunter's jerky gives living entities Glowing").define("Hunter's illumination", true);
-            huntBoxRadius = builder.comment("Block radius in which hunter jerky gives Glowing").define("Hunter's hitbox", 16);
-            chefSlabfish = builder.comment("Knighting a slabfish with a knife on a cooking pot turns it into a chef slabfish if Environmental is installed")
-                    .define("Chef slabfish", true);
+            chimpAggro = builder.comment("Eating from a stewed chimp head aggravates all nearby chimpanzees").define("Chimps aggro", true);
+//            chefSlabfish = builder.comment("Knighting a slabfish with a knife on a cooking pot turns it into a chef slabfish if Environmental is installed")
+//                    .define("Chef slabfish", true);
             builder.pop();
         }
     }

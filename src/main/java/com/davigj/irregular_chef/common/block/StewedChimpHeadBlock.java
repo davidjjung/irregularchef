@@ -1,5 +1,6 @@
 package com.davigj.irregular_chef.common.block;
 
+import com.davigj.irregular_chef.core.other.compat.NeapolitanCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
@@ -21,10 +22,10 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+
+import static com.davigj.irregular_chef.core.other.compat.ModConstants.NEAPOLITAN;
 
 public class StewedChimpHeadBlock extends Block {
     public static final IntegerProperty SERVINGS;
@@ -59,6 +60,9 @@ public class StewedChimpHeadBlock extends Block {
                 player.getFoodData().eat(2, 0.5F);
                 level.setBlock(pos, (BlockState) state.setValue(this.getServingsProperty(), servings - 1), 3);
                 level.playSound((Player) null, pos, SoundEvents.GENERIC_EAT, SoundSource.PLAYERS, 0.8F, 0.8F);
+                if (NEAPOLITAN) {
+                    NeapolitanCompat.angryChimps(level, pos.above(), player);
+                }
                 return InteractionResult.SUCCESS;
             }
 

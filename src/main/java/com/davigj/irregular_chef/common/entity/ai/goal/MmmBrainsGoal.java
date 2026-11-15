@@ -1,12 +1,14 @@
 package com.davigj.irregular_chef.common.entity.ai.goal;
 
 import com.davigj.irregular_chef.common.block.StewedChimpHeadBlock;
+import com.davigj.irregular_chef.core.other.compat.NeapolitanCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
@@ -14,6 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.event.ForgeEventFactory;
 
 import static com.davigj.irregular_chef.common.block.StewedChimpHeadBlock.SERVINGS;
+import static com.davigj.irregular_chef.core.other.compat.ModConstants.NEAPOLITAN;
 
 public class MmmBrainsGoal extends MoveToBlockGoal {
     protected int ticksWaited;
@@ -55,6 +58,9 @@ public class MmmBrainsGoal extends MoveToBlockGoal {
                     level.setBlock(this.blockPos.above(), (BlockState) state.setValue(SERVINGS, state.getValue(SERVINGS) - 1), 3);
                     this.mob.swing(InteractionHand.MAIN_HAND);
                     this.mob.playSound(SoundEvents.GENERIC_EAT);
+                    if (NEAPOLITAN) {
+                        NeapolitanCompat.angryChimps(level, this.blockPos, this.mob);
+                    }
                 }
                 this.stop();
             }
@@ -62,7 +68,7 @@ public class MmmBrainsGoal extends MoveToBlockGoal {
     }
 
     public boolean canUse() {
-        return super.canUse();
+        return super.canUse() && this.mob.level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);
     }
 
     public boolean canContinueToUse() {

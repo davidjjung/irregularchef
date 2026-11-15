@@ -2,7 +2,7 @@ package com.davigj.irregular_chef.core.registry;
 
 import com.davigj.irregular_chef.common.item.*;
 import com.davigj.irregular_chef.core.IrregularChef;
-import com.davigj.irregular_chef.core.other.ICConstants;
+import com.davigj.irregular_chef.core.other.compat.ModConstants;
 import com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator;
 import com.teamabnormals.blueprint.core.util.registry.ItemSubRegistryHelper;
 import net.minecraft.resources.ResourceLocation;
@@ -50,7 +50,7 @@ public class ICItems {
 
     public static final RegistryObject<Item> STEAMED_BEEF_WRAP = HELPER.createItem("steamed_beef_wrap", () -> new SteamedBeefWrapItem(
             new Item.Properties().food(Foods.STEAMED_BEEF_WRAP),
-            "neapolitan", ICConstants.AGILITY, 600, 0, false));
+            "neapolitan", ModConstants.AGILITY, 600, 0, false));
 
     public static final RegistryObject<Item> POOL_PARTY_STICK = HELPER.createItem("pool_party_stick", () -> new PoolPartyStickItem(
             new Item.Properties().food(Foods.POOL_PARTY_STICK), false, true));
@@ -74,12 +74,12 @@ public class ICItems {
     public static final RegistryObject<Item> TURTLE_GALLIMAUFRY_BLOCK = HELPER.createItem("turtle_gallimaufry_block", () -> new PlaceableItem(
             ICBlocks.TURTLE_GALLIMAUFRY_BLOCK.get(), new Item.Properties().stacksTo(1).craftRemainder(Items.TURTLE_HELMET)));
     public static final RegistryObject<Item> STEWED_CHIMP_HEAD_BLOCK = HELPER.createItem("stewed_chimp_head_block", () -> new PlaceableItem(
-            ICBlocks.STEWED_CHIMP_HEAD_BLOCK.get(), new Item.Properties().stacksTo(1).craftRemainder(getCompatItem("neapolitan", ICConstants.CHIMPANZEE_HEAD).get())));
+            ICBlocks.STEWED_CHIMP_HEAD_BLOCK.get(), new Item.Properties().stacksTo(1).craftRemainder(getCompatItem("neapolitan", ModConstants.CHIMPANZEE_HEAD).get())));
 
     public static final RegistryObject<Item> SURF_AND_TURF = HELPER.createItem("surf_and_turf", () -> new ConsumableItem(
             new Item.Properties().food(Foods.SURF_AND_TURF).craftRemainder(Items.BOWL).stacksTo(16), true));
     public static final RegistryObject<Item> SURF_AND_TURF_BLOCK = HELPER.createItem("surf_and_turf_block", () -> new PlaceableItem(
-            ICBlocks.SURF_AND_TURF_BLOCK.get(), new Item.Properties().stacksTo(1).craftRemainder(getCompatItem("upgrade_aquatic", ICConstants.BEACHGRASS).get())));
+            ICBlocks.SURF_AND_TURF_BLOCK.get(), new Item.Properties().stacksTo(1).craftRemainder(getCompatItem("upgrade_aquatic", ModConstants.BEACHGRASS).get())));
 
     static class Foods {
         public static final FoodProperties BIRDS_NEST_SOUP = (new FoodProperties.Builder()).nutrition(8).saturationMod(1.6F)
@@ -93,9 +93,9 @@ public class ICItems {
                 .effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, 90 * 20, 1, false, true), 1.0F)
                 .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT.get(), 180 * 20, 0, false, false), 1.0F).build();
         public static final FoodProperties SURF_AND_TURF = (new FoodProperties.Builder()).nutrition(14).saturationMod(0.8F)
-                .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT.get(), 300 * 20, 0, false, true), 1.0F).build();
+                .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT.get(), 300 * 20, 0, false, false), 1.0F).build();
         public static final FoodProperties LAVENDER_MASHED_POTATOES = (new FoodProperties.Builder()).nutrition(11).saturationMod(0.7F)
-                .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT.get(), 6000), 1.0F).build();
+                .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT.get(), 6000, 0, false, false), 1.0F).build();
 
         public static final FoodProperties STEAMED_BEEF_WRAP = (new FoodProperties.Builder()).nutrition(6).saturationMod(0.8F)
                 .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT.get(), 2400, 0, false, false), 1.0F).build();

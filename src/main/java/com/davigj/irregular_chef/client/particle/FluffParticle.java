@@ -7,7 +7,7 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import static com.davigj.irregular_chef.core.other.ICConstants.ENVIRONMENTAL;
+import static com.davigj.irregular_chef.core.other.compat.ModConstants.ENVIRONMENTAL;
 
 public class FluffParticle extends TextureSheetParticle {
     private static final float GROW_UP = 1.0F / 240.0F;

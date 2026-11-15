@@ -13,6 +13,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.NotNull;
 import vectorwing.farmersdelight.common.block.PieBlock;
 import vectorwing.farmersdelight.common.registry.ModEffects;
 
@@ -24,7 +25,7 @@ public class HumblePieBlock extends PieBlock {
         super(properties, pieSlice);
     }
 
-    protected InteractionResult consumeBite(Level worldIn, BlockPos pos, BlockState state, Player playerIn) {
+    protected @NotNull InteractionResult consumeBite(Level worldIn, BlockPos pos, BlockState state, Player playerIn) {
         if (!playerIn.canEat(false)) {
             return InteractionResult.PASS;
         } else {

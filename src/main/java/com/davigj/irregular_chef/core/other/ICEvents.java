@@ -2,6 +2,7 @@ package com.davigj.irregular_chef.core.other;
 
 import com.davigj.irregular_chef.common.entity.ai.goal.MmmBrainsGoal;
 import com.davigj.irregular_chef.core.IrregularChef;
+import com.davigj.irregular_chef.core.other.compat.NeapolitanCompat;
 import com.davigj.irregular_chef.core.registry.ICParticleTypes;
 import com.teamabnormals.blueprint.common.world.storage.tracking.TrackedDataManager;
 import net.minecraft.server.level.ServerLevel;
@@ -15,6 +16,8 @@ import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+
+import static com.davigj.irregular_chef.core.other.compat.ModConstants.NEAPOLITAN;
 
 @Mod.EventBusSubscriber(modid = IrregularChef.MOD_ID)
 public class ICEvents {
@@ -96,6 +99,9 @@ public class ICEvents {
         Entity entity = event.getEntity();
         if (entity instanceof Zombie zombie) {
             zombie.goalSelector.addGoal(1, new MmmBrainsGoal(zombie, 1.0D));
+        }
+        if (NEAPOLITAN && entity instanceof LivingEntity living) {
+            NeapolitanCompat.addCryGoal(living);
         }
     }
 }

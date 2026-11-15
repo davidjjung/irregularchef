@@ -11,7 +11,7 @@
 
   "block.irregular_chef.turtle_gallimaufry_block": "Turtle Gallimaufry",
   "item.irregular_chef.turtle_gallimaufry": "Bowl of Turtle Gallimaufry",
-  "block.irregular_chef.stewed_chimp_head_block": "Stewed Chimp Head",
+  "block.irregular_chef.stewed_chimp_head_block": "Stewed Chimpanzee Head",
   "block.irregular_chef.surf_and_turf_block": "Surf and Turf",
   "item.irregular_chef.surf_and_turf": "Bowl of Surf and Turf",
   "block.irregular_chef.turkey_pot_pie": "Turkey Pot Pie",
@@ -21,6 +21,5 @@
 
   "irregular_chef.tooltip.eat_humble_pie_slice": "When Unarmored:",
   "irregular_chef.tooltip.eat_dirt_cup": "When Underground:",
-  "irregular_chef.tooltip.eat_traffic_jam_roll": "To Surrounding Entities:",
   "irregular_chef.tooltip.pool_party_stick": "Restores Breath"
 }

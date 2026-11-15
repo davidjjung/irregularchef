@@ -80,6 +80,7 @@ dependencies {
     implementation fg.deobf("com.teamabnormals:blueprint:${project.minecraft}-${project.blueprint}")
     implementation fg.deobf("maven.modrinth:farmers-delight:SiIpcZzM")
     compileOnly fg.deobf("maven.modrinth:environmental:4.1.2")
+    compileOnly fg.deobf("maven.modrinth:neapolitan:5.0.0")
 
     compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.4.0"))
     implementation(jarJar("io.github.llamalad7:mixinextras-forge:0.4.0")) {
@@ -91,6 +92,7 @@ dependencies {
     runtimeOnly fg.deobf("maven.modrinth:autumnity:5.0.1")
     runtimeOnly fg.deobf("maven.modrinth:environmental:4.1.2")
     runtimeOnly fg.deobf("maven.modrinth:windswept:EpQ7XVgX")
+    runtimeOnly fg.deobf("maven.modrinth:debugutils:Tr2n6OzX")
 
     runtimeOnly fg.deobf("maven.modrinth:ferrite-core:6.0.1")
     runtimeOnly fg.deobf("maven.modrinth:modernfix:m83ZRQdk")
