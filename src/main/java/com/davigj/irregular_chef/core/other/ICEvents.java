@@ -4,6 +4,7 @@ import com.davigj.irregular_chef.common.entity.ai.goal.MmmBrainsGoal;
 import com.davigj.irregular_chef.core.IrregularChef;
 import com.davigj.irregular_chef.core.other.compat.NeapolitanCompat;
 import com.davigj.irregular_chef.core.registry.ICParticleTypes;
+import com.davigj.irregular_chef.core.registry.ICSoundEvents;
 import com.teamabnormals.blueprint.common.world.storage.tracking.TrackedDataManager;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -76,6 +77,7 @@ public class ICEvents {
         LivingEntity living = event.getEntity();
         int doggy = manager.getValue(event.getEntity(), IrregularChef.SWAMP_DOGGY);
         if (doggy > 0) {
+            if (doggy == 199 || doggy == 110) living.playSound(ICSoundEvents.FOAM.get(), 1.2F, 1.0F);
             manager.setValue(event.getEntity(), IrregularChef.SWAMP_DOGGY, doggy - 1);
             if ((doggy & 1) == 0) return;
             RandomSource random = living.getRandom();
@@ -95,7 +97,7 @@ public class ICEvents {
     }
 
     @SubscribeEvent
-    public static void zombiesEat(EntityJoinLevelEvent event) {
+    public static void addGoals(EntityJoinLevelEvent event) {
         Entity entity = event.getEntity();
         if (entity instanceof Zombie zombie) {
             zombie.goalSelector.addGoal(1, new MmmBrainsGoal(zombie, 1.0D));

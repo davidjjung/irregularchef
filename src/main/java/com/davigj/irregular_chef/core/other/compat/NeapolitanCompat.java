@@ -24,6 +24,9 @@ public class NeapolitanCompat {
                 if (mercy == 3) {
                     scream = true;
                 } else if (chimp.getRandom().nextBoolean()) scream = true;
+                if (chimp.isSitting()) {
+                    chimp.setSitting(false);
+                }
                 chimp.setTarget(target);
                 if (scream) chimp.playSound((SoundEvent) NeapolitanSoundEvents.CHIMPANZEE_HOWL.get(), 1.0F, chimp.getVoicePitch());
 

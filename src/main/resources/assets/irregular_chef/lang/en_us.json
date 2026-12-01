@@ -21,5 +21,7 @@
 
   "irregular_chef.tooltip.eat_humble_pie_slice": "When Unarmored:",
   "irregular_chef.tooltip.eat_dirt_cup": "When Underground:",
-  "irregular_chef.tooltip.pool_party_stick": "Restores Breath"
+  "irregular_chef.tooltip.pool_party_stick": "Restores Breath",
+
+  "subtitles.irregular_chef.entity.foam": "Cattail fluffs"
 }

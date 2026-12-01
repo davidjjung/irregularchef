@@ -5,18 +5,18 @@
       "tag": "forge:milk"
     },
     {
+      "item": "atmospheric:aloe_kernels"
+    },
+    {
       "item": "minecraft:sugar"
     },
     {
-      "item": "cloudstorage:cloud"
-    },
-    {
-      "item": "cloudstorage:cloud"
-    },
-    {
-      "tag": "irregular_chef:purple_food_coloring"
+      "item": "endergetic:bolloom_fruit"
     }
   ],
+  "container": {
+    "item": "minecraft:glass_bottle"
+  },
   "recipe_book_tab": "drinks",
   "result": {
     "item": "irregular_chef:purple_cow_float"
@@ -26,7 +26,11 @@
   "conditions": [
     {
       "type": "forge:mod_loaded",
-      "modid": "cloudstorage"
+      "modid": "endergetic"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "atmospheric"
     }
   ]
 }

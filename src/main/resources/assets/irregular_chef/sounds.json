@@ -1,0 +1,16 @@
+{
+  "entity.player.foam": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "irregular_chef:entity/foam",
+        "stream": true
+      },
+      {
+        "name": "irregular_chef:entity/foam1",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.irregular_chef.entity.foam"
+  }
+}

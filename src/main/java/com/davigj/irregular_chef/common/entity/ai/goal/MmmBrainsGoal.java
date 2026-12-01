@@ -68,7 +68,8 @@ public class MmmBrainsGoal extends MoveToBlockGoal {
     }
 
     public boolean canUse() {
-        return super.canUse() && this.mob.level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);
+        return super.canUse() && !(this.mob.getLastHurtByMob() != null && this.mob.getLastAttacker().isAlive())
+                && this.mob.level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);
     }
 
     public boolean canContinueToUse() {

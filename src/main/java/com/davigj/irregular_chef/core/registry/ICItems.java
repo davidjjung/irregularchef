@@ -88,7 +88,6 @@ public class ICItems {
                 .effect(() -> new MobEffectInstance(MobEffects.BLINDNESS, 20 * 15, 0, false, true), 1.0F)
                 .effect(() -> new MobEffectInstance(MobEffects.DAMAGE_BOOST, 20 * 25, 2, false, true), 1.0F).build();
         public static final FoodProperties DIRT_CUP = (new FoodProperties.Builder()).nutrition(4).saturationMod(0.6F).build();
-        public static final FoodProperties PRICKLY_PUDDING = (new FoodProperties.Builder()).nutrition(6).saturationMod(0.6F).build();
         public static final FoodProperties BELT_SPAGHETTI = (new FoodProperties.Builder()).nutrition(13).saturationMod(0.8F)
                 .effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, 90 * 20, 1, false, true), 1.0F)
                 .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT.get(), 180 * 20, 0, false, false), 1.0F).build();
