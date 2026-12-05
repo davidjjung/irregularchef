@@ -13,7 +13,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.event.ForgeEventFactory;
+import net.neoforged.neoforge.common.NeoForgeEventHandler;
+import net.neoforged.neoforge.event.EventHooks;
 
 import static com.davigj.irregular_chef.common.block.StewedChimpHeadBlock.SERVINGS;
 import static com.davigj.irregular_chef.core.other.compat.ModConstants.NEAPOLITAN;
@@ -52,7 +53,7 @@ public class MmmBrainsGoal extends MoveToBlockGoal {
         this.mob.getLookControl().setLookAt(this.blockPos.getX() + 0.5,
                 this.blockPos.getY() + 1.2, this.blockPos.getZ() + 0.5);
         if (this.mob.tickCount % 30 == 0) {
-            if (ForgeEventFactory.getMobGriefingEvent(level, this.mob) && !level.isClientSide) {
+            if (EventHooks.canEntityGrief(level, this.mob) && !level.isClientSide) {
                 BlockState state = level.getBlockState(this.blockPos.above());
                 if (state.getBlock() instanceof StewedChimpHeadBlock head) {
                     level.setBlock(this.blockPos.above(), (BlockState) state.setValue(SERVINGS, state.getValue(SERVINGS) - 1), 3);

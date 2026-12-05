@@ -7,24 +7,23 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import vectorwing.farmersdelight.common.block.PieBlock;
 
-@Mod.EventBusSubscriber(modid = IrregularChef.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ICBlocks {
-    public static final BlockSubRegistryHelper HELPER = IrregularChef.REGISTRY_HELPER.getBlockSubHelper();
-    public static final RegistryObject<Block> TURKEY_POT_PIE = HELPER.createBlockNoItem("turkey_pot_pie", () -> new PieBlock(
-            Block.Properties.copy(Blocks.CAKE), ICItems.TURKEY_POT_PIE_SLICE));
-    public static final RegistryObject<Block> HUMBLE_PIE = HELPER.createBlockNoItem("humble_pie", () -> new HumblePieBlock(
-            Block.Properties.copy(Blocks.CAKE), ICItems.HUMBLE_PIE_SLICE));
+    public static final BlockSubRegistryHelper BLOCKS = IrregularChef.REGISTRY_HELPER.getBlockSubHelper();
 
-    public static final RegistryObject<Block> TURTLE_GALLIMAUFRY_BLOCK = HELPER.createBlockNoItem("turtle_gallimaufry_block", () -> new TurtleGallimaufryBlock(
-            Block.Properties.copy(Blocks.BONE_BLOCK).sound(SoundType.BONE_BLOCK), ICItems.TURTLE_GALLIMAUFRY, true));
+    public static final DeferredBlock<Block> TURKEY_POT_PIE = BLOCKS.createBlockNoItem("turkey_pot_pie", () -> new PieBlock(
+            Block.Properties.ofFullCopy(Blocks.CAKE), ICItems.TURKEY_POT_PIE_SLICE));
+    public static final DeferredBlock<Block> HUMBLE_PIE = BLOCKS.createBlockNoItem("humble_pie", () -> new HumblePieBlock(
+            Block.Properties.ofFullCopy(Blocks.CAKE), ICItems.HUMBLE_PIE_SLICE));
 
-    public static final RegistryObject<Block> SURF_AND_TURF_BLOCK = HELPER.createBlockNoItem("surf_and_turf_block", () -> new SurfAndTurfBlock(
-            Block.Properties.copy(Blocks.CAKE), ICItems.SURF_AND_TURF, true));
+    public static final DeferredBlock<Block> TURTLE_GALLIMAUFRY_BLOCK = BLOCKS.createBlockNoItem("turtle_gallimaufry_block", () -> new TurtleGallimaufryBlock(
+            Block.Properties.ofFullCopy(Blocks.BONE_BLOCK).sound(SoundType.BONE_BLOCK), ICItems.TURTLE_GALLIMAUFRY, true));
 
-    public static final RegistryObject<Block> STEWED_CHIMP_HEAD_BLOCK = HELPER.createBlockNoItem("stewed_chimp_head_block", () -> new StewedChimpHeadBlock(
-            Block.Properties.copy(Blocks.SKELETON_SKULL).mapColor(MapColor.COLOR_BLACK)));
+//    public static final DeferredBlock<Block> SURF_AND_TURF_BLOCK = BLOCKS.createBlockNoItem("surf_and_turf_block", () -> new SurfAndTurfBlock(
+//            Block.Properties.ofFullCopy(Blocks.CAKE), ICItems.SURF_AND_TURF, true));
+
+    public static final DeferredBlock<Block> STEWED_CHIMP_HEAD_BLOCK = BLOCKS.createBlockNoItem("stewed_chimp_head_block", () -> new StewedChimpHeadBlock(
+            Block.Properties.ofFullCopy(Blocks.SKELETON_SKULL).mapColor(MapColor.COLOR_BLACK)));
 }

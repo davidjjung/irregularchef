@@ -5,24 +5,23 @@ import com.davigj.irregular_chef.client.particle.ToqueParticle;
 import com.davigj.irregular_chef.core.IrregularChef;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.minecraft.core.registries.Registries;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
-@Mod.EventBusSubscriber(modid = IrregularChef.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = IrregularChef.MOD_ID, value = Dist.CLIENT)
 public class ICParticleTypes {
-    public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES = DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, IrregularChef.MOD_ID);
+    public static final net.neoforged.neoforge.registries.DeferredRegister<ParticleType<?>> PARTICLE_TYPES = DeferredRegister.create(Registries.PARTICLE_TYPE, IrregularChef.MOD_ID);
 
-    public static final RegistryObject<SimpleParticleType> TOQUE = PARTICLE_TYPES.register("toque", () -> new SimpleParticleType(true));
-    public static final RegistryObject<SimpleParticleType> FLUFF = PARTICLE_TYPES.register("fluff", () -> new SimpleParticleType(true));
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FLUFF = PARTICLE_TYPES.register("fluff", () -> new SimpleParticleType(false));
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void registerParticleFactories(RegisterParticleProvidersEvent event) {
-        event.registerSpriteSet(ICParticleTypes.TOQUE.get(), ToqueParticle.Factory::new);
-        event.registerSpriteSet(ICParticleTypes.FLUFF.get(), FluffParticle.Factory::new);
+        event.registerSpriteSet(ICParticleTypes.FLUFF.get(), FluffParticle.Provider::new);
     }
 }

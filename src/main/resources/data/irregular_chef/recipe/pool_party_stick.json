@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "upgrade_aquatic"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "upgrade_aquatic:cooked_pike"
+    },
+    {
+      "tag": "c:foods/cooked_fish"
+    },
+    {
+      "item": "upgrade_aquatic:boiled_pickerelweed"
+    },
+    {
+      "item": "upgrade_aquatic:boiled_pickerelweed"
+    },
+    {
+      "item": "upgrade_aquatic:prismarine_rod"
+    },
+    {
+      "item": "upgrade_aquatic:prismarine_rod"
+    }
+  ],
+  "result": {
+    "id": "irregular_chef:pool_party_stick",
+    "count": 2
+  }
+}

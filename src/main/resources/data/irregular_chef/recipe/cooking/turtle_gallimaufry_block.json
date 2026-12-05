@@ -1,0 +1,32 @@
+{
+  "type": "farmersdelight:cooking",
+  "ingredients": [
+    {
+      "tag": "c:foods/raw_chicken"
+    },
+    {
+      "item": "minecraft:porkchop"
+    },
+    {
+      "tag": "c:crops/wheat"
+    },
+    {
+      "item": "minecraft:red_mushroom"
+    },
+    {
+      "item": "minecraft:beetroot"
+    },
+    {
+      "item": "minecraft:seagrass"
+    }
+  ],
+  "result": {
+    "id": "irregular_chef:turtle_gallimaufry_block"
+  },
+  "container": {
+    "id": "minecraft:turtle_helmet",
+    "damage": "0"
+  },
+  "cookingtime": 400,
+  "experience": 2.0
+}

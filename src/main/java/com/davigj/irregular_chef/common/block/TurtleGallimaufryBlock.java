@@ -2,10 +2,12 @@ package com.davigj.irregular_chef.common.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -34,7 +36,6 @@ import java.util.function.Supplier;
 
 public class TurtleGallimaufryBlock extends FeastBlock implements SimpleWaterloggedBlock {
     public static final DirectionProperty FACING;
-    public static final IntegerProperty SERVINGS;
     public final Supplier<Item> servingItem;
     public final boolean hasLeftovers;
     protected static final VoxelShape SHAPE;
@@ -51,8 +52,8 @@ public class TurtleGallimaufryBlock extends FeastBlock implements SimpleWaterlog
         return new ItemStack((ItemLike)this.servingItem.get());
     }
 
-    public InteractionResult use(BlockState state, Level worldIn, BlockPos pos, Player player, InteractionHand handIn, BlockHitResult hit) {
-        return worldIn.isClientSide && this.takeServing(worldIn, pos, state, player, handIn).consumesAction() ? InteractionResult.SUCCESS : this.takeServing(worldIn, pos, state, player, handIn);
+    public ItemInteractionResult useItemOn(ItemStack heldStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return (level.isClientSide && this.takeServing(level, pos, state, player, hand).consumesAction() ? ItemInteractionResult.SUCCESS : this.takeServing(level, pos, state, player, hand));
     }
 
     public VoxelShape getShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context) {
@@ -71,7 +72,7 @@ public class TurtleGallimaufryBlock extends FeastBlock implements SimpleWaterlog
         return true;
     }
 
-    public boolean isPathfindable(BlockState state, BlockGetter worldIn, BlockPos pos, PathComputationType type) {
+    public boolean isPathfindable(BlockState state, PathComputationType type) {
         return false;
     }
 
@@ -105,15 +106,14 @@ public class TurtleGallimaufryBlock extends FeastBlock implements SimpleWaterlog
         SHAPE = Block.box(2.0D, 0.0D, 2.0D, 14.0D, 8.0D, 14.0D);
         WATERLOGGED = BlockStateProperties.WATERLOGGED;
         FACING = BlockStateProperties.HORIZONTAL_FACING;
-        SERVINGS = IntegerProperty.create("servings", 0, 4);
     }
 
-    private InteractionResult takeServing(LevelAccessor worldIn, BlockPos pos, BlockState state, Player player, InteractionHand handIn) {
+    protected ItemInteractionResult takeServing(LevelAccessor worldIn, BlockPos pos, BlockState state, Player player, InteractionHand handIn) {
         int servings = (Integer)state.getValue(SERVINGS);
         if (servings == 0) {
             worldIn.playSound((Player)null, pos, SoundEvents.BONE_BLOCK_BREAK, SoundSource.PLAYERS, 0.8F, 0.8F);
             worldIn.destroyBlock(pos, true);
-            return InteractionResult.SUCCESS;
+            return ItemInteractionResult.SUCCESS;
         } else {
             ItemStack serving = this.getServingItem();
             ItemStack heldStack = player.getItemInHand(handIn);
@@ -132,19 +132,19 @@ public class TurtleGallimaufryBlock extends FeastBlock implements SimpleWaterlog
                         worldIn.removeBlock(pos, false);
                     }
 
-                    worldIn.playSound((Player)null, pos, SoundEvents.ARMOR_EQUIP_GENERIC, SoundSource.BLOCKS, 1.0F, 1.0F);
-                    return InteractionResult.SUCCESS;
+                    worldIn.playSound((Player)null, pos, SoundEvents.ARMOR_EQUIP_GENERIC.value(), SoundSource.BLOCKS, 1.0F, 1.0F);
+                    return ItemInteractionResult.SUCCESS;
                 }
                 else if ((ItemStack.isSameItem(heldStack, Items.WATER_BUCKET.getDefaultInstance())
                         && !state.getValue(WATERLOGGED)) || ((ItemStack.isSameItem(heldStack, Items.BUCKET.getDefaultInstance())
                         && state.getValue(WATERLOGGED)))) {
-                    return InteractionResult.PASS;
+                    return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
                 }
 
-                player.displayClientMessage(TextUtils.getTranslation("block.feast.use_container", new Object[]{serving.getCraftingRemainingItem().getHoverName()}), true);
+                player.displayClientMessage(TextUtils.getTranslation("block.farmersdelight.feast.use_container", new Object[]{serving.getCraftingRemainingItem().getHoverName()}), true);
             }
 
-            return InteractionResult.PASS;
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
     }
 }

@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "naturalist:cooked_venison",
+      "required": false
+    },
+    {
+      "id": "environmental:cooked_venison",
+      "required": false
+    },
+    {
+      "id": "nomansland:cooked_venison",
+      "required": false
+    }
+  ]
+}

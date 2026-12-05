@@ -1,0 +1,36 @@
+{
+  "type": "farmersdelight:cooking",
+  "ingredients": [
+    {
+      "tag": "c:milk"
+    },
+    {
+      "item": "atmospheric:aloe_kernels"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "the_beyond:void_crystal"
+    }
+  ],
+  "container": {
+    "id": "minecraft:glass_bottle"
+  },
+  "recipe_book_tab": "drinks",
+  "result": {
+    "id": "irregular_chef:purple_cow_float"
+  },
+  "experience": 0.35,
+  "cookingtime": 200,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "the_beyond"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "atmospheric"
+    }
+  ]
+}

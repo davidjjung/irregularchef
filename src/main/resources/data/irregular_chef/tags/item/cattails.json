@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "naturalist:cattail",
+      "required": false
+    },
+    {
+      "id": "goodending:cattail",
+      "required": false
+    },
+    {
+      "id": "environmental:cattail",
+      "required": false
+    },
+    {
+      "id": "nomansland:cattail",
+      "required": false
+    }
+  ]
+}

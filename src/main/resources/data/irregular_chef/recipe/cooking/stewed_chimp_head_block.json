@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neapolitan"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "autumnity"
+    }
+  ],
+  "type": "farmersdelight:cooking",
+  "ingredients": [
+    {
+      "item": "minecraft:beetroot"
+    },
+    {
+      "item": "minecraft:beetroot"
+    },
+    {
+      "item": "autumnity:snail_goo"
+    },
+    {
+      "item": "autumnity:snail_goo"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "id": "irregular_chef:stewed_chimp_head_block"
+  },
+  "container": {
+    "count": 1,
+    "id": "neapolitan:chimpanzee_head"
+  },
+  "cookingtime": 600,
+  "experience": 2.0
+}

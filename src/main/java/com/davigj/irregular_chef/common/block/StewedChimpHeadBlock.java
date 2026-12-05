@@ -45,11 +45,11 @@ public class StewedChimpHeadBlock extends Block {
         return 4;
     }
 
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        return level.isClientSide && this.consume(level, pos, state, player, hand).consumesAction() ? InteractionResult.SUCCESS : this.consume(level, pos, state, player, hand);
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        return level.isClientSide && this.consume(level, pos, state, player).consumesAction() ? InteractionResult.SUCCESS : this.consume(level, pos, state, player);
     }
 
-    protected InteractionResult consume(LevelAccessor level, BlockPos pos, BlockState state, Player player, InteractionHand hand) {
+    protected InteractionResult consume(LevelAccessor level, BlockPos pos, BlockState state, Player player) {
         int servings = (Integer) state.getValue(this.getServingsProperty());
         if (servings == 0) {
             level.playSound((Player) null, pos, SoundEvents.BONE_BLOCK_BREAK, SoundSource.PLAYERS, 0.8F, 0.8F);

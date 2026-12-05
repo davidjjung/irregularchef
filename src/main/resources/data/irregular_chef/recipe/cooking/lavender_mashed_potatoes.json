@@ -1,0 +1,28 @@
+{
+  "type": "farmersdelight:cooking",
+  "ingredients": [
+    {
+      "tag": "irregular_chef:lavender"
+    },
+    {
+      "item": "minecraft:potato"
+    },
+    {
+      "item": "minecraft:potato"
+    },
+    {
+      "item": "minecraft:honey_bottle"
+    },
+    {
+      "tag": "c:milk"
+    }
+  ],
+  "result": {
+    "id": "irregular_chef:lavender_mashed_potatoes"
+  },
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "cookingtime": 300,
+  "experience": 1.0
+}

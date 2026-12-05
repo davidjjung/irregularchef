@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "naturalist:venison",
+      "required": false
+    },
+    {
+      "id": "environmental:venison",
+      "required": false
+    },
+    {
+      "id": "nomansland:raw_venison",
+      "required": false
+    }
+  ]
+}

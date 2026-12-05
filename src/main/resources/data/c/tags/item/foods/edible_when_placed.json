@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "irregular_chef:stewed_chimp_head_block",
+      "required": false
+    }
+  ]
+}

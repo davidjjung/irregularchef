@@ -1,0 +1,32 @@
+{
+  "type": "farmersdelight:cooking",
+  "ingredients": [
+    {
+      "tag": "c:foods/raw_beef"
+    },
+    {
+      "tag": "c:crops/onion"
+    },
+    {
+      "tag": "c:crops/tomato"
+    },
+    {
+      "tag": "c:foods/banana"
+    }
+  ],
+  "result": {
+    "id": "irregular_chef:steamed_beef_wrap",
+    "count": 2
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neapolitan"
+    }
+  ],
+  "container": {
+    "id": "neapolitan:banana_frond"
+  },
+  "cookingtime": 200,
+  "experience": 1.0
+}

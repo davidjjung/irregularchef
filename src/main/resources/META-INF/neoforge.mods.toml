@@ -1,0 +1,63 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+issueTrackerURL = "https://github.com/davidjjung/irregularchef/issues"
+license = "MIT License"
+
+[[mixins]]
+config = "irregular_chef.mixins.json"
+
+[[mods]]
+modId = "irregular_chef"
+version = "${mod_version}"
+logoFile = "logo.png"
+itemIcon = "irregular_chef:turtle_gallimaufry_block"
+configBackground = "minecraft:textures/block/dirt.png"
+authors = "DavigJ"
+credits = "Evo, GracefulLion, splet, dannyk11"
+displayURL = "https://modrinth.com/mod/irregular-chef"
+displayName = "Irregular Chef"
+description = '''
+    A Farmer's Delight add-on that adds some unconventional foods for cross-mod integration.
+    '''
+
+[[dependencies.irregular_chef]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${mc_version}]"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.irregular_chef]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neoforge},)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.irregular_chef]]
+modId = "blueprint"
+type = "required"
+versionRange = "[8.2.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.irregular_chef]]
+modId = "farmersdelight"
+type = "required"
+versionRange = "[1.3.4,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.irregular_chef]]
+modId = "neapolitan"
+type = "optional"
+versionRange = "[6.0.1,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.irregular_chef]]
+modId = "environmental"
+type = "optional"
+versionRange = "[5.0.1,)"
+ordering = "AFTER"
+side = "BOTH"

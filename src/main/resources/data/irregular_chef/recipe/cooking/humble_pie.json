@@ -1,0 +1,34 @@
+{
+  "type": "farmersdelight:cooking",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nomansland"
+    }
+  ],
+  "ingredients": [
+    {
+      "tag": "c:foods/cooked_venison"
+    },
+    {
+      "item": "farmersdelight:cooked_bacon"
+    },
+    {
+      "item": "nomansland:walnuts"
+    },
+    {
+      "item": "nomansland:walnuts"
+    },
+    {
+      "item": "minecraft:apple"
+    }
+  ],
+  "result": {
+    "id": "irregular_chef:humble_pie"
+  },
+  "container": {
+    "id": "farmersdelight:pie_crust"
+  },
+  "cookingtime": 200,
+  "experience": 1.0
+}

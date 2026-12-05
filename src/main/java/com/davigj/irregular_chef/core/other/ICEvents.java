@@ -12,15 +12,15 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.EntityJoinLevelEvent;
-import net.minecraftforge.event.entity.living.LivingEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 import static com.davigj.irregular_chef.core.other.compat.ModConstants.NEAPOLITAN;
 
-@Mod.EventBusSubscriber(modid = IrregularChef.MOD_ID)
+@EventBusSubscriber(modid = IrregularChef.MOD_ID)
 public class ICEvents {
 //    @SubscribeEvent
 //    public static void onChefSlabfish(PlayerInteractEvent.EntityInteract event) {
@@ -62,37 +62,39 @@ public class ICEvents {
 //    }
 
     @SubscribeEvent
-    public static void tickDown(TickEvent.PlayerTickEvent event) {
+    public static void tickDown(PlayerTickEvent.Post event) {
         TrackedDataManager manager = TrackedDataManager.INSTANCE;
-        int glowy = manager.getValue(event.player, IrregularChef.GLOW_WORMY);
+        int glowy = manager.getValue(event.getEntity(), IrregularChef.GLOW_WORMY);
         if (glowy > 0) {
-            manager.setValue(event.player, IrregularChef.GLOW_WORMY, glowy - 1);
+            manager.setValue(event.getEntity(), IrregularChef.GLOW_WORMY, glowy - 1);
         }
     }
 
 
     @SubscribeEvent
-    public static void doggyDown(LivingEvent.LivingTickEvent event) {
+    public static void doggyDown(EntityTickEvent.Post event) {
         TrackedDataManager manager = TrackedDataManager.INSTANCE;
-        LivingEntity living = event.getEntity();
-        int doggy = manager.getValue(event.getEntity(), IrregularChef.SWAMP_DOGGY);
-        if (doggy > 0) {
-            if (doggy == 199 || doggy == 110) living.playSound(ICSoundEvents.FOAM.get(), 1.2F, 1.0F);
-            manager.setValue(event.getEntity(), IrregularChef.SWAMP_DOGGY, doggy - 1);
-            if ((doggy & 1) == 0) return;
-            RandomSource random = living.getRandom();
-            Vec3 vec3 = new Vec3(((double) random.nextFloat() - 0.5D) * 0.1D, random.nextDouble() * 0.1D + 0.1D, 0.0D);
-            vec3 = vec3.xRot(-living.getXRot() * ((float) Math.PI / 180F));
-            vec3 = vec3.yRot(-living.getYRot() * ((float) Math.PI / 180F));
-            double d0 = (double) (-random.nextFloat()) * 0.6D - 0.3D;
-            Vec3 vec31 = new Vec3(((double) random.nextFloat() - 0.5D) * 0.3D, d0, 0.6D);
-            vec31 = vec31.xRot(-living.getXRot() * ((float) Math.PI / 180F));
-            vec31 = vec31.yRot(-living.getYRot() * ((float) Math.PI / 180F));
-            vec31 = vec31.add(living.getX(), living.getEyeY() + 0.2, living.getZ());
-            if (living.level() instanceof ServerLevel)
-                ((ServerLevel) living.level()).sendParticles(ICParticleTypes.FLUFF.get(), vec31.x, vec31.y, vec31.z, 1, vec3.x, vec3.y + 0.08D, vec3.z, 0.0D);
-            else
-                living.level().addParticle(ICParticleTypes.FLUFF.get(), vec31.x, vec31.y, vec31.z, vec3.x * 6.9, vec3.y + 0.08D, vec3.z * 6.9);
+        Entity entity = event.getEntity();
+        if (entity instanceof LivingEntity living) {
+            int doggy = manager.getValue(event.getEntity(), IrregularChef.SWAMP_DOGGY);
+            if (doggy > 0) {
+                if (doggy == 199 || doggy == 110) living.playSound(ICSoundEvents.FOAM.get(), 1.2F, 1.0F);
+                manager.setValue(event.getEntity(), IrregularChef.SWAMP_DOGGY, doggy - 1);
+                if ((doggy & 1) == 0) return;
+                RandomSource random = living.getRandom();
+                Vec3 vec3 = new Vec3(((double) random.nextFloat() - 0.5D) * 0.1D, random.nextDouble() * 0.1D + 0.1D, 0.0D);
+                vec3 = vec3.xRot(-living.getXRot() * ((float) Math.PI / 180F));
+                vec3 = vec3.yRot(-living.getYRot() * ((float) Math.PI / 180F));
+                double d0 = (double) (-random.nextFloat()) * 0.6D - 0.3D;
+                Vec3 vec31 = new Vec3(((double) random.nextFloat() - 0.5D) * 0.3D, d0, 0.6D);
+                vec31 = vec31.xRot(-living.getXRot() * ((float) Math.PI / 180F));
+                vec31 = vec31.yRot(-living.getYRot() * ((float) Math.PI / 180F));
+                vec31 = vec31.add(living.getX(), living.getEyeY() + 0.2, living.getZ());
+                if (living.level() instanceof ServerLevel)
+                    ((ServerLevel) living.level()).sendParticles(ICParticleTypes.FLUFF.get(), vec31.x, vec31.y, vec31.z, 1, vec3.x, vec3.y + 0.08D, vec3.z, 0.0D);
+                else
+                    living.level().addParticle(ICParticleTypes.FLUFF.get(), vec31.x, vec31.y, vec31.z, vec3.x * 6.9, vec3.y + 0.08D, vec3.z * 6.9);
+            }
         }
     }
 

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "windswept:lavender",
+      "required": false
+    },
+    {
+      "id": "nomansland:lavender_bush",
+      "required": false
+    }
+  ]
+}
