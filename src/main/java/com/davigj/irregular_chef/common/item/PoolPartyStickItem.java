@@ -1,14 +1,19 @@
 package com.davigj.irregular_chef.common.item;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
+import org.jetbrains.annotations.NotNull;
 import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.item.ConsumableItem;
 
@@ -22,9 +27,47 @@ public class PoolPartyStickItem extends ConsumableItem {
         this.hasCustomTooltip = hasCustomTooltip;
     }
 
-    public void affectConsumer(ItemStack stack, Level worldIn, LivingEntity consumer) {
+    @Override
+    public void affectConsumer(@NotNull ItemStack stack, @NotNull Level worldIn, LivingEntity consumer) {
         if (consumer.getAirSupply() < consumer.getMaxAirSupply()) {
             consumer.setAirSupply(300);
+        }
+
+        if (worldIn.isClientSide || !consumer.isInWaterOrBubble()) {
+            return;
+        }
+
+        BlockPos pos = consumer.blockPosition();
+        JukeboxBlockEntity nearJukebox = null;
+        double minDist = Double.MAX_VALUE;
+
+        for (BlockPos candidate : BlockPos.betweenClosed(pos.offset(-2, -2, -2), pos.offset(2, 2, 2))) {
+            if (worldIn.getBlockEntity(candidate) instanceof JukeboxBlockEntity jukebox) {
+                if (jukebox.getSongPlayer().isPlaying()) {
+                    return;
+                }
+
+                if (!jukebox.getTheItem().isEmpty()) {
+                    double dist = pos.distSqr(candidate);
+
+                    if (dist < minDist) {
+                        minDist = dist;
+                        nearJukebox = jukebox;
+                    }
+                }
+            }
+        }
+
+        if (nearJukebox != null) {
+            nearJukebox.tryForcePlaySong();
+
+            BlockPos jukePos = nearJukebox.getBlockPos();
+            if (worldIn instanceof ServerLevel server) {
+                server.sendParticles(ParticleTypes.NOTE, jukePos.getX() + 0.5, jukePos.getY() + 1.5,
+                        jukePos.getZ() + 0.5, 3, 0.2, 0.3, 0.2, 0.02);
+                server.sendParticles(ParticleTypes.SPLASH, jukePos.getX() + 0.5, jukePos.getY() + 1.5,
+                        jukePos.getZ() + 0.5, 5, 0.2, 0.3, 0.2, 0.02);
+            }
         }
     }
 
