@@ -1,0 +1,33 @@
+{
+  "type": "brewinandchewin:fermenting",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewinandchewin"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "creaturefeature"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "atmospheric"
+    }
+  ],
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "atmospheric:orange"
+    },
+    {
+      "item": "windswept:mimosa"
+    },
+    {
+      "item": "creaturefeature:bouquet",
+      "damage": "0"
+    }
+  ],
+  "result": {
+    "id": "irregular_chef:bottomless_mimosa"
+  }
+}

@@ -7,6 +7,7 @@ import net.neoforged.fml.ModList;
 public class ModConstants {
     public static final boolean ENVIRONMENTAL = ModList.get().isLoaded("environmental");
     public static final boolean NEAPOLITAN = ModList.get().isLoaded("neapolitan");
+    public static final boolean BNC = ModList.get().isLoaded("brewinandchewin");
 
     public static final String CHEF = "chef";
 

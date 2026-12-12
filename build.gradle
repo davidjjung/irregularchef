@@ -51,13 +51,16 @@ dependencies {
 
     implementation("maven.modrinth:environmental:5.0.1")
     implementation("maven.modrinth:neapolitan:6.0.1")
+    implementation("maven.modrinth:brewin-and-chewin:MbcR48Ou")
 
     runtimeOnly("maven.modrinth:no-mans-land:rMdXmqSX")
     runtimeOnly("maven.modrinth:biolith:byVGeYWw")
     runtimeOnly("maven.modrinth:autumnity:6.0.1")
     runtimeOnly("maven.modrinth:atmospheric:7.0.1")
+    runtimeOnly("maven.modrinth:windswept:4.0.4")
     runtimeOnly("maven.modrinth:the-beyond:aBH0IbX3")
     runtimeOnly("maven.modrinth:upgrade-aquatic:7.0.2")
+    runtimeOnly("maven.modrinth:creature-feature:WSnoKdtT")
 
     compileOnly("mezz.jei:jei-${project.mc_version}-neoforge-api:${project.jei}")
     runtimeOnly("mezz.jei:jei-${project.mc_version}-neoforge:${project.jei}")

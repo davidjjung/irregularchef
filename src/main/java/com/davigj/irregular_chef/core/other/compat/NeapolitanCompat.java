@@ -21,8 +21,8 @@ import net.minecraft.world.phys.AABB;
 import static com.davigj.irregular_chef.core.other.compat.ModConstants.NEAPOLITAN;
 
 public class NeapolitanCompat {
-    public static final Item CHIMP_HEAD;
-    public static final Holder<MobEffect> AGILITY;
+    public static final Item CHIMP_HEAD = NEAPOLITAN ? NeapolitanItems.CHIMPANZEE_HEAD.get() : Items.SKELETON_SKULL;
+    public static final Holder<MobEffect> AGILITY = NEAPOLITAN ? NeapolitanMobEffects.AGILITY : MobEffects.ABSORPTION;
 
     public static void angryChimps(LevelAccessor level, BlockPos pos, LivingEntity target) {
         if (!ICConfig.COMMON.chimpAggro.get()) return;
@@ -49,10 +49,5 @@ public class NeapolitanCompat {
         if (NEAPOLITAN && entity instanceof Chimpanzee chimp) {
             chimp.goalSelector.addGoal(12, new ChimpGrieveGoal(chimp, 1.0D));
         }
-    }
-
-    static {
-        CHIMP_HEAD = NEAPOLITAN ? NeapolitanItems.CHIMPANZEE_HEAD.get() : Items.SKELETON_SKULL;
-        AGILITY = NEAPOLITAN ? NeapolitanMobEffects.AGILITY : MobEffects.ABSORPTION;
     }
 }
