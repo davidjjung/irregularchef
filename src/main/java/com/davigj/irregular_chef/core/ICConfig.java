@@ -6,10 +6,12 @@ import org.apache.commons.lang3.tuple.Pair;
 public class ICConfig {
     public static class Common {
         public final ModConfigSpec.ConfigValue<Boolean> chimpAggro;
+        public final ModConfigSpec.ConfigValue<Integer> swampDogTime;
 
         Common (ModConfigSpec.Builder builder) {
-            builder.push("changes");
+            builder.push("common");
             chimpAggro = builder.comment("Eating from a stewed chimp head aggravates all nearby chimpanzees").define("Chimps aggro", true);
+            swampDogTime = builder.comment("How many seconds the consumer froths at the mouth after eating a swamp dog").defineInRange("Swamp dog time", 0, Integer.MAX_VALUE, 10);
             builder.pop();
         }
     }

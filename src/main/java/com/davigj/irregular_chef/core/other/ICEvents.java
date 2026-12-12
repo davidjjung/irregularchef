@@ -82,18 +82,21 @@ public class ICEvents {
                 manager.setValue(event.getEntity(), IrregularChef.SWAMP_DOGGY, doggy - 1);
                 if ((doggy & 1) == 0) return;
                 RandomSource random = living.getRandom();
-                Vec3 vec3 = new Vec3(((double) random.nextFloat() - 0.5D) * 0.1D, random.nextDouble() * 0.1D + 0.1D, 0.0D);
-                vec3 = vec3.xRot(-living.getXRot() * ((float) Math.PI / 180F));
-                vec3 = vec3.yRot(-living.getYRot() * ((float) Math.PI / 180F));
-                double d0 = (double) (-random.nextFloat()) * 0.6D - 0.3D;
-                Vec3 vec31 = new Vec3(((double) random.nextFloat() - 0.5D) * 0.3D, d0, 0.6D);
-                vec31 = vec31.xRot(-living.getXRot() * ((float) Math.PI / 180F));
-                vec31 = vec31.yRot(-living.getYRot() * ((float) Math.PI / 180F));
-                vec31 = vec31.add(living.getX(), living.getEyeY() + 0.2, living.getZ());
-                if (living.level() instanceof ServerLevel)
-                    ((ServerLevel) living.level()).sendParticles(ICParticleTypes.FLUFF.get(), vec31.x, vec31.y, vec31.z, 1, vec3.x, vec3.y + 0.08D, vec3.z, 0.0D);
-                else
-                    living.level().addParticle(ICParticleTypes.FLUFF.get(), vec31.x, vec31.y, vec31.z, vec3.x * 6.9, vec3.y + 0.08D, vec3.z * 6.9);
+                Vec3 lookAngle = living.getLookAngle();
+                Vec3 mouth = living.getEyePosition().add(lookAngle.scale(0.2D)).add(0,-.05,0);
+                mouth = mouth.add((random.nextDouble() - 0.5D) * 0.04D, (random.nextDouble() - 0.5D) * 0.04D, (random.nextDouble() - 0.5D) * 0.04D);
+
+                Vec3 velocity = new Vec3((random.nextFloat() - 0.5D) * 0.1D, random.nextDouble() * 0.1D + 0.1D, 0.0D);
+                velocity = velocity.xRot(-living.getXRot() * ((float) Math.PI / 180F));
+                velocity = velocity.yRot(-living.getYRot() * ((float) Math.PI / 180F));
+                velocity = new Vec3(velocity.x * 6.9D, velocity.y + 0.08D, velocity.z * 6.9D);
+
+                if (living.level() instanceof ServerLevel serverLevel) {
+                    serverLevel.sendParticles(ICParticleTypes.FLUFF.get(), mouth.x, mouth.y, mouth.z, 1, velocity.x, velocity.y, velocity.z, 0.0D);
+                } else {
+                    living.level().addParticle(ICParticleTypes.FLUFF.get(), mouth.x, mouth.y, mouth.z, velocity.x, velocity.y, velocity.z);
+                }
+
             }
         }
     }
