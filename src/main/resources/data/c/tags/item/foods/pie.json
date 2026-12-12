@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "irregular_chef:humble_pie_slice",
+      "required": false
+    },
+    {
+      "id": "irregular_chef:turkey_pot_pie_slice",
+      "required": false
+    }
+  ]
+}
