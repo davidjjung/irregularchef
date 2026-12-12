@@ -1,10 +1,7 @@
 package com.davigj.irregular_chef.core;
 
 import com.davigj.irregular_chef.core.other.ICClientCompat;
-import com.davigj.irregular_chef.core.registry.ICBlocks;
-import com.davigj.irregular_chef.core.registry.ICItems;
-import com.davigj.irregular_chef.core.registry.ICParticleTypes;
-import com.davigj.irregular_chef.core.registry.ICSoundEvents;
+import com.davigj.irregular_chef.core.registry.*;
 import com.mojang.serialization.Codec;
 import com.teamabnormals.blueprint.common.world.storage.tracking.TrackedData;
 import com.teamabnormals.blueprint.common.world.storage.tracking.TrackedDataManager;
@@ -32,6 +29,7 @@ public class IrregularChef {
         ICItems.ITEMS.register(bus);
         ICParticleTypes.PARTICLE_TYPES.register(bus);
         ICSoundEvents.SOUNDS.register(bus);
+        ICMobEffects.EFFECTS.register(bus);
 
         bus.addListener(this::commonSetup);
         bus.addListener(this::clientSetup);
